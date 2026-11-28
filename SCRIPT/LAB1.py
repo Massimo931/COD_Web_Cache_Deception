@@ -354,7 +354,7 @@ print_cache_exposure(url_with_extension, response)
 cache_status = response.headers.get("X-Cache", "").strip()
 cache_max_age = get_max_age(response)
 if cache_status.casefold().startswith("hit") and cache_max_age is not None:
-    caching_path = "/my-account" + "/coddd" + ".css"
+    caching_path = "/my-account" + "/cod" + ".css"
     page_to_be_cached = base_url + caching_path
     if(start_selenium(lab_id, page_to_be_cached) == 1):
         print_step(
