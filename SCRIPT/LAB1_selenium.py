@@ -118,7 +118,7 @@ def main(lab_id=None, page_to_be_cached=None):
         )
         click_visibly(driver, submit_solution, "Deliver exploit to victim")
 
-        print("exploit delivered to victim")
+        print("exploit delivered to victim at time: ", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()))
 
         print("closing the browser in 5 seconds...")
         time.sleep(5)
