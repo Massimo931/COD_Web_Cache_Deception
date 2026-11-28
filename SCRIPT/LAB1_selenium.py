@@ -40,6 +40,7 @@ def main(lab_id=None, page_to_be_cached=None):
 
     url = f"https://{lab_id}.web-security-academy.net/"
     driver = webdriver.Chrome()
+    driver.set_window_size(800, 600)
     try:
         driver.get(url)
         print(f"Opened: {driver.current_url}")
@@ -121,7 +122,7 @@ def main(lab_id=None, page_to_be_cached=None):
         print("exploit delivered to victim at time: ", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()))
 
         print("closing the browser in 5 seconds...")
-        time.sleep(5)
+        # time.sleep(5)
     finally:
         driver.quit()
 
