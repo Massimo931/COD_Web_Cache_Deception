@@ -2,13 +2,13 @@ import re
 import sys
 import time
 import pyautogui
+from urllib.parse import urljoin
 
 from selenium import webdriver
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-
 
 def highlight_element(driver, element, label):
     driver.execute_script(
@@ -21,12 +21,10 @@ def highlight_element(driver, element, label):
     print(f"Highlighted: {label}")
     time.sleep(0.5)
 
-
 def click_visibly(driver, element, label):
     highlight_element(driver, element, label)
     ActionChains(driver).move_to_element(element).pause(0.5).click().perform()
     print(f"Clicked: {label}")
-
 
 def main(lab_id=None, page_to_be_cached=None, exploit=True, soluzione:str=""):
     if len(sys.argv) != 2 and not lab_id:
@@ -97,7 +95,7 @@ def main(lab_id=None, page_to_be_cached=None, exploit=True, soluzione:str=""):
 
             time.sleep(3)  # Wait for the textarea to update before clicking the store button
 
-            ########. STORE BUTTON CLICKING ########
+            ########## STORE BUTTON CLICKING ########
             # submit_solution = WebDriverWait(driver, 10).until(
             #     EC.element_to_be_clickable(
             #         (
@@ -125,6 +123,53 @@ def main(lab_id=None, page_to_be_cached=None, exploit=True, soluzione:str=""):
 
             print("exploit delivered to victim at time: ", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()))
 
+            time.sleep(3)  # Wait for the page to update after delivering the exploit
+
+            ## ORA POTREI PROVARE A METTERMI IN ATTESA SULL'ACCESS LOG E REFRESHARE LA PAGINA FINO A QUANDO NON VEDO CHE IL VITTIMA HA ESEGUITO L'EXPLOIT
+
+            log = WebDriverWait(driver, 10).until(
+                EC.element_to_be_clickable(
+                    (
+                        By.XPATH,
+                        "//*[self::a or self::button or @role='button']"
+                        "[contains(normalize-space(.), 'Access log')]",
+                    )
+                )
+            )
+            click_visibly(driver, log, "Access log")
+
+            time.sleep(1)  # Wait for the access log page to load
+
+            log_url = urljoin(driver.current_url, "/log")
+            driver.get(log_url)
+
+            time.sleep(3)  # Wait for the access log page to load
+
+            found = False
+
+            initial_text = driver.find_element(By.TAG_NAME, "body").text
+            initial_hits = sum(
+                1
+                for line in initial_text.splitlines()
+                if '"GET /exploit' in line and "(Victim)" in line
+            )
+
+            print("In attesa che la vittima visiti /exploit...")
+
+            while not found:
+                time.sleep(2)
+                driver.refresh()
+                log_entries = driver.find_element(By.TAG_NAME, "body").text
+                current_hits = sum(
+                    1
+                    for line in log_entries.splitlines()
+                    if '"GET /exploit' in line and "(Victim)" in line
+                )
+                if current_hits > initial_hits:
+                    found = True
+                    break
+
+            print("La vittima ha visitato /exploit!")
             print("closing the browser in 1 seconds...")
             time.sleep(1)
         finally:
@@ -171,9 +216,5 @@ def main(lab_id=None, page_to_be_cached=None, exploit=True, soluzione:str=""):
 
     return 1
 
-
-        
-
-
 if __name__ == "__main__":
-    sys.exit(main(exploit=False))
+    sys.exit(main(exploit=True, soluzione="soluzione di prova"))  # For testing purposes, you can provide a solution here
