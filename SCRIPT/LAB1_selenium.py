@@ -76,23 +76,15 @@ def main(lab_id=None, uuid=None, page_to_be_cached=None, exploit=True, soluzione
 
             print(f"Exploit Server page: {driver.current_url}")
 
-            file_textarea = WebDriverWait(driver, 10).until(
-                EC.element_to_be_clickable(
-                    (
-                        By.XPATH,
-                        "//label[normalize-space(.)='File:' or normalize-space(.)='File']"
-                        "/following::textarea[1]",
-                    )
-                )
-            )
-            highlight_element(driver, file_textarea, "File textarea")
-            ActionChains(driver).move_to_element(file_textarea).click().perform()
-            file_textarea.clear()
+            file_input = driver.find_element(By.NAME, "responseFile")
+            highlight_element(driver, file_input, "File input")
+            ActionChains(driver).move_to_element(file_input).click().perform()
+            file_input.clear()
             
             file = f'/{uuid}'
             
-            file_textarea.send_keys(file)
-            print(f"Replaced the Body textarea contents with {file}.")
+            file_input.send_keys(file)
+            print(f"Replaced the File input contents with {file}.")
 
             time.sleep(3)  # Wait for the textarea to update before clicking the store button
 
