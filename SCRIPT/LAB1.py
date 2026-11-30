@@ -11,6 +11,8 @@ from rich.rule import Rule
 from LAB_selenium import main as start_selenium
 
 console = Console()
+session = requests.Session()
+TEST = False        ## da impostare a true se si vuole vedere il test della discrepanza path mapping
 
 class CsrfTokenParser(HTMLParser):
     def __init__(self):
@@ -234,9 +236,6 @@ if len(sys.argv) != 2:
 
 lab_id = sys.argv[1].strip()
 base_url = f"https://{lab_id}.web-security-academy.net"
-
-session = requests.Session()
-TEST = False
 
 if TEST:
     print_step("INITIAL REQUEST", f"GET {base_url}/")

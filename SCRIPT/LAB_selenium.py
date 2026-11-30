@@ -268,4 +268,4 @@ def main(LAB=1, lab_id=None, uuid="exploit", page_to_be_cached="https://YOUR-LAB
     return 1
 
 if __name__ == "__main__":
-    sys.exit(main(LAB=2, lab_id="0aa600970477e047803e035e00140013", uuid="exploit", page_to_be_cached="https://0aa600970477e047803e035e00140013.web-security-academy.net/my-account;abd.js", exploit=True, soluzione="soluzione di prova"))  # For testing purposes, you can provide a solution here
+    sys.exit(main())
