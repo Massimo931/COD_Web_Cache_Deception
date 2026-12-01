@@ -321,14 +321,21 @@ def main():
             print_step("STOP", f"Request to {url_without_extension} returned HTTP {response.status_code}. EXITING...")
             sys.exit(1)
 
+        delimiters = ['!','"','#','$','%','&',"'",'(',')','*','+',',','-','.',':',';','<','=','>','?','@','[','\\',']','^','_','`','{','|','}','~','%21','%22','%23','%24','%25','%26','%27','%28','%29','%2A','%2B','%2C','%2D',f'%2E',f'%2F','%3A','%3B','%3C','%3D',f'%3E',f'%3F','%40','%5B','%5C','%5D',f'%5E',f'%5F','%60','%7B','%7C','%7D',f'%7E']
+        used_delimiters = []
         while True:
             def change_delimiter(path_without_segment):
-                '''change the delimiter of the last segment of the path to a random one from the list of delimiters'''
-                delimiters = ['!','"','#','$','%','&',"'",'(',')','*','+',',','-','.',':',';','<','=','>','?','@','[','\\',']','^','_','`','{','|','}','~','%21','%22','%23','%24','%25','%26','%27','%28','%29','%2A','%2B','%2C','%2D',f'%2E',f'%2F','%3A','%3B','%3C','%3D',f'%3E',f'%3F','%40','%5B','%5C','%5D',f'%5E',f'%5F','%60','%7B','%7C','%7D',f'%7E']
+                '''change the delimiter of the last segment of the path to another one from the list of delimiters'''
+                if len(used_delimiters) == len(delimiters):
+                    print("Tutti i delimitatori sono stati testati, ma nessuno ha funzionato. Esco.")
+                    if len(working_delimiters)==0:
+                        print("Nessun delimitatore ha funzionato. Esco.")
+                        sys.exit(1)
                 new_delimiter = random.choice(delimiters)
                 while new_delimiter == path_without_segment[-1]:
                     new_delimiter = random.choice(delimiters)
 
+                used_delimiters.append(new_delimiter)
                 path_without_segment = path_without_segment[:-1] + new_delimiter
 
                 return path_without_segment+"abc"
