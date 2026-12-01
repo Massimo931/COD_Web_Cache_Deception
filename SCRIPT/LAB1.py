@@ -422,7 +422,7 @@ for i in range(0, 120):
         )
 
     print_step("RETRYING WITHIN CACHE LIFETIME with i=" + str(i), f"GET {url_with_extension} to check if the cache is still valid.")
-    time.sleep(5)
+    time.sleep(2)
 
 ############################
 # TIME TO SUBMIT THE LAB
