@@ -171,10 +171,8 @@ def get_max_age(response):
                 return int(value)
     return None
 
-global_api_keys=[]
 def print_api_key_div(label, response):
     api_keys = get_api_key_values(response.text)
-    global_api_keys=api_keys
     found = has_api_key_div(response.text)
     result = "[bold green]FOUND[/]" if found else "[bold red]NOT FOUND[/]"
     console.print(f"  {label:<22} Matching API-key <div>: {result}")
