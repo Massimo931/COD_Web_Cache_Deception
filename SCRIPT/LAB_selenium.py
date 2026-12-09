@@ -252,6 +252,9 @@ def main(LAB=1, lab_id=None, uuid="exploit", page_to_be_cached="https://YOUR-LAB
             print(f"Testo dell'alert: {alert.text}")
 
             time.sleep(2)  
+            print(f"Scrivendo la soluzione: {soluzione}")
+            pyautogui.press("shift")
+            time.sleep(0.15)
             pyautogui.write(soluzione, interval=0.05)
 
             time.sleep(1.5)  
