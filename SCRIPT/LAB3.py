@@ -14,9 +14,9 @@ def main():
     uuid = str(int(time.time() * 1000))
     caching_path = f"/resources/..%2f" + "my-account" + "?carlito" + uuid
     page_to_be_cached = base_url + caching_path
-    if start_selenium(2, lab_id=lab_id, uuid=uuid, page_to_be_cached=page_to_be_cached, exploit=True)==1:
+    if start_selenium(3, lab_id=lab_id, uuid=uuid, page_to_be_cached=page_to_be_cached, exploit=True)==1:
         time.sleep(2)
-        if start_selenium(2, lab_id=lab_id, page_to_be_cached=page_to_be_cached, exploit=False)==1:
+        if start_selenium(3, lab_id=lab_id, page_to_be_cached=page_to_be_cached, exploit=False)==1:
             print("Risolto!")
 
 if __name__ == "__main__":

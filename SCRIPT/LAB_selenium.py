@@ -101,7 +101,7 @@ def main(LAB=1, lab_id=None, uuid="exploit", page_to_be_cached="https://YOUR-LAB
             ActionChains(driver).move_to_element(body_textarea).click().perform()
             body_textarea.clear()
 
-            if LAB != 1:
+            if LAB == 2:
                 if ".carlito" in page_to_be_cached:
                     page_to_be_cached=page_to_be_cached.replace(".carlito", ";carlito")
             if "YOUR-LAB-ID" in page_to_be_cached:
@@ -190,7 +190,7 @@ def main(LAB=1, lab_id=None, uuid="exploit", page_to_be_cached="https://YOUR-LAB
     
     else: # exploit false significa visitare la pagina "in cache"
         try:
-            if LAB!=1:
+            if LAB==2:
                 if "/carlito" in page_to_be_cached:
                     page_to_be_cached=page_to_be_cached.replace("/carlito", ";carlito")
             if "YOUR-LAB-ID" in page_to_be_cached:
